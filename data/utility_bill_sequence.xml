@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_rent_occupancy" model="ir.sequence">
+        <field name="name">Rent Occupancy</field>
+        <field name="code">rent.occupancy</field>
+        <field name="prefix">OCC/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

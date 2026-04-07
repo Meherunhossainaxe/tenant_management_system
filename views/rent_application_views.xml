@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- TREE -->
+  <record id="rent_application_tree" model="ir.ui.view">
+    <field name="name">rent.application.tree</field>
+    <field name="model">rent.application</field>
+    <field name="arch" type="xml">
+      <tree string="Applications">
+        <field name="name"/>
+        <field name="phone"/>
+        <field name="property_id"/>
+        <field name="unit_id"/>
+        <field name="move_in_date"/>
+        <field name="rent_amount"/>
+        <field name="garage_slot_no"/>
+        <field name="state"/>
+      </tree>
+    </field>
+  </record>
+
+  <!-- FORM -->
+  <record id="rent_application_form" model="ir.ui.view">
+    <field name="name">rent.application.form</field>
+    <field name="model">rent.application</field>
+    <field name="arch" type="xml">
+      <form string="Application">
+        <header>
+
+          <button name="action_approve_create_occupancy"
+                  type="object"
+                  string="Approve &amp; Create Occupancy"
+                  class="btn-primary"
+                  modifiers='{"invisible":[["state","!=","pending"]]}'/>
+
+          <button name="action_reject"
+                  type="object"
+                  string="Reject"
+                  class="btn-secondary"
+                  modifiers='{"invisible":[["state","!=","pending"]]}'/>
+
+          <!-- Optional: hide print after approved/rejected too -->
+          <button name="action_print_slip"
+                  type="object"
+                  string="Print Slip"
+                  class="btn-secondary"
+                  modifiers='{"invisible":[["id","=",false]]}'/>
+
+          <field name="state"
+                 widget="statusbar"
+                 statusbar_visible="pending,approved,rejected"/>
+        </header>
+
+        <sheet>
+          <group string="Applicant">
+            <field name="name"/>
+            <field name="phone"/>
+            <field name="email"/>
+            <field name="nid_passport"/>
+          </group>
+
+          <group string="Unit">
+            <field name="property_id"/>
+            <field name="unit_id" domain="[('property_id', '=', property_id)]"/>
+            <field name="move_in_date"/>
+
+            <field name="currency_id" invisible="1"/>
+            <field name="rent_amount"/>
+            <field name="garage_slot_no"/>
+
+            <field name="gas_meter_no"/>
+            <field name="electric_meter_no"/>
+            <field name="water_meter_no"/>
+          </group>
+
+          <group string="Vehicle Info">
+            <field name="vehicle_number_plate"/>
+            <field name="vehicle_type"/>
+            <field name="vehicle_brand_model"/>
+          </group>
+
+          <group string="Notes">
+            <field name="note"/>
+          </group>
+
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- ACTION -->
+  <record id="rent_application_action" model="ir.actions.act_window">
+    <field name="name">Applications</field>
+    <field name="res_model">rent.application</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+</odoo>

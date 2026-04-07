@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- TREE -->
+  <record id="rent_property_tree" model="ir.ui.view">
+    <field name="name">rent.property.tree</field>
+    <field name="model">rent.property</field>
+    <field name="arch" type="xml">
+      <tree string="Buildings">
+        <field name="name"/>
+        <field name="code"/>
+        <field name="floors_count"/>
+        <field name="garages_count"/>
+      </tree>
+    </field>
+  </record>
+
+  <!-- FORM -->
+  <record id="rent_property_form" model="ir.ui.view">
+    <field name="name">rent.property.form</field>
+    <field name="model">rent.property</field>
+    <field name="arch" type="xml">
+      <form string="Building">
+
+        <sheet>
+          <!-- Name + Code -->
+          <group>
+            <field name="name"/>
+            <field name="code"/>
+          </group>
+
+          <group>
+            <group string="Generation Settings">
+              <field name="floors_count"/>
+              <field name="garages_count"/>
+            </group>
+          </group>
+
+          <notebook>
+            <page string="Units">
+              <field name="unit_ids" context="{'default_property_id': active_id}">
+                <tree editable="bottom">
+                  <field name="name"/>
+                  <field name="unit_type"/>
+
+                  <!-- ✅ FIXED (was floor) -->
+                  <field name="floor_no"/>
+                  <!-- ✅ OPTIONAL (recommended) -->
+                  <field name="sequence" optional="show"/>
+
+                  <field name="status"/>
+                  <field name="rent_amount"/>
+
+                  <!-- fixed meter numbers -->
+                  <field name="fixed_gas_meter_no"/>
+                  <field name="fixed_electric_meter_no"/>
+                  <field name="fixed_water_meter_no"/>
+
+                  <!-- garage -->
+                  <field name="garage_slot_no"/>
+
+                  <!-- renter info -->
+                  <field name="renter_id" readonly="1"/>
+                  <field name="renter_phone" readonly="1"/>
+                </tree>
+
+                <form string="Unit">
+                  <sheet>
+                    <group>
+                      <group string="Basic">
+                        <field name="name"/>
+                        <field name="property_id"/>
+                        <field name="unit_type"/>
+
+                        <!-- ✅ FIXED (was floor) -->
+                        <field name="floor_no"/>
+                        <!-- ✅ OPTIONAL -->
+                        <field name="sequence"/>
+
+                        <field name="status"/>
+                        <field name="rent_amount"/>
+                      </group>
+
+                      <group string="Meters / Garage">
+                        <field name="fixed_gas_meter_no"/>
+                        <field name="fixed_electric_meter_no"/>
+                        <field name="fixed_water_meter_no"/>
+                        <field name="garage_slot_no"/>
+                        <field name="garage_size"/>
+                      </group>
+                    </group>
+
+                    <group string="Renter (Auto from Active Occupancy)">
+                      <field name="renter_id" readonly="1"/>
+                      <field name="renter_phone" readonly="1"/>
+                      <field name="renter_email" readonly="1"/>
+                      <field name="renter_nid_passport" readonly="1"/>
+                      <field name="active_occupancy_id" readonly="1"/>
+                    </group>
+                  </sheet>
+                </form>
+              </field>
+            </page>
+          </notebook>
+
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- ACTION -->
+  <record id="rent_property_action" model="ir.actions.act_window">
+    <field name="name">Buildings</field>
+    <field name="res_model">rent.property</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+</odoo>

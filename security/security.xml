@@ -1,0 +1,5 @@
+<odoo>
+  <record id="group_tms_manager" model="res.groups">
+    <field name="name">Tenant Management Manager</field>
+  </record>
+</odoo>

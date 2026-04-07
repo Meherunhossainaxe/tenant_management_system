@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <record id="rent_payment_form_view" model="ir.ui.view">
+    <field name="name">rent.payment.form</field>
+    <field name="model">rent.payment</field>
+    <field name="arch" type="xml">
+      <form string="Payment Method">
+        <header>
+
+          <button name="action_create_invoice"
+                  type="object"
+                  string="Create Invoice"
+                  class="btn-primary"
+                  modifiers='{"invisible":[["state","!=","draft"]]}'/>
+
+          <button name="action_open_invoice"
+                  type="object"
+                  string="Open Invoice"
+                  class="btn-secondary"
+                  modifiers='{"invisible":[["invoice_id","=",false]]}'/>
+
+          <button name="action_refresh_payment_state"
+                  type="object"
+                  string="Refresh"
+                  class="btn-secondary"/>
+
+          <button name="action_print_receipt"
+                  type="object"
+                  string="Print Receipt"
+                  class="btn-secondary"
+                  modifiers='{"invisible":[["state","!=","paid"]]}'/>
+
+          <field name="state" widget="statusbar" statusbar_visible="draft,invoiced,paid"/>
+        </header>
+
+        <sheet>
+          <div class="oe_title">
+            <h1><field name="name" readonly="1"/></h1>
+          </div>
+
+          <group col="4">
+            <field name="tenant_id"/>
+            <field name="occupancy_id"/>
+            <field name="unit_id" readonly="1"/>
+            <field name="period_date"/>
+          </group>
+
+          <group col="4">
+            <field name="invoice_id" readonly="1" options="{'no_create': True}"/>
+            <field name="invoice_payment_state" readonly="1"/>
+            <field name="amount_total" readonly="1"/>
+            <field name="amount_due" readonly="1"/>
+          </group>
+
+          <separator string="BILLS AMOUNT (MUST BE INCLUDED)"/>
+
+          <group col="4">
+            <field name="gas_amount"/>
+            <field name="electric_amount"/>
+            <field name="water_amount"/>
+            <field name="guard_amount"/>
+            <field name="other_amount"/>
+          </group>
+
+          <notebook>
+            <page string="Bills">
+              <field name="line_ids" nolabel="1">
+                <tree editable="bottom">
+                  <field name="name"/>
+                  <field name="amount"/>
+                </tree>
+              </field>
+            </page>
+          </notebook>
+
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="rent_payment_tree_view" model="ir.ui.view">
+    <field name="name">rent.payment.tree</field>
+    <field name="model">rent.payment</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="name"/>
+        <field name="tenant_id"/>
+        <field name="occupancy_id"/>
+        <field name="period_date"/>
+        <field name="state"/>
+        <field name="amount_total"/>
+        <field name="amount_due"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="action_rent_payment" model="ir.actions.act_window">
+    <field name="name">Payment Method</field>
+    <field name="res_model">rent.payment</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+</odoo>

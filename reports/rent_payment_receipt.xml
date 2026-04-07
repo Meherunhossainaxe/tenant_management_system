@@ -1,0 +1,21 @@
+<odoo>
+    <record id="action_report_rent_payment_receipt" model="ir.actions.report">
+        <field name="name">Payment Receipt</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tenant_management_system.report_rent_payment_receipt</field>
+        <field name="report_file">tenant_management_system.report_rent_payment_receipt</field>
+    </record>
+
+    <template id="report_rent_payment_receipt">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2>Payment Receipt</h2>
+                <p><strong>Tenant:</strong> <span t-esc="o.partner_id.name"/></p>
+                <p><strong>Amount Paid:</strong> <span t-esc="o.amount"/></p>
+                <p><strong>Date:</strong> <span t-esc="o.date"/></p>
+                <p><strong>Reference:</strong> <span t-esc="o.ref"/></p>
+            </div>
+        </t>
+    </template>
+</odoo>

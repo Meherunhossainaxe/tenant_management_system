@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rent_property_user,rent.property user,model_rent_property,base.group_user,1,1,1,1
+access_rent_unit_user,rent.unit user,model_rent_unit,base.group_user,1,1,1,1
+access_rent_application_user,rent.application user,model_rent_application,base.group_user,1,1,1,1
+access_rent_occupancy_user,rent.occupancy user,model_rent_occupancy,base.group_user,1,1,1,1
+access_rent_utility_bill_user,rent.utility.bill user,model_rent_utility_bill,base.group_user,1,1,1,1
+access_rent_payment_user,rent.payment user,model_rent_payment,base.group_user,1,1,1,1
+access_rent_payment_line_user,rent.payment.line user,model_rent_payment_line,base.group_user,1,1,1,1
+access_rent_maintenance_user,rent.maintenance user,model_rent_maintenance,base.group_user,1,1,1,1
+access_tms_dashboard_user,tms.dashboard user,model_tms_dashboard,base.group_user,1,0,0,0
+access_tms_dashboard_renter_user,tms.dashboard.renter user,model_tms_dashboard_renter,base.group_user,1,0,0,0

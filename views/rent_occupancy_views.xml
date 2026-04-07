@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- TREE -->
+  <record id="view_rent_occupancy_tree" model="ir.ui.view">
+    <field name="name">rent.occupancy.tree</field>
+    <field name="model">rent.occupancy</field>
+    <field name="arch" type="xml">
+      <tree string="Occupancies">
+        <field name="name"/>
+        <field name="tenant_id"/>
+        <field name="unit_id"/>
+        <field name="start_date"/>
+        <field name="end_date"/>
+        <field name="state"/>
+      </tree>
+    </field>
+  </record>
+
+  <!-- FORM -->
+  <record id="view_rent_occupancy_form" model="ir.ui.view">
+    <field name="name">rent.occupancy.form</field>
+    <field name="model">rent.occupancy</field>
+    <field name="arch" type="xml">
+      <form string="Occupancy">
+        <header>
+          <button name="action_end"
+                  type="object"
+                  string="End Occupancy"
+                  class="btn-secondary"
+                  modifiers='{"invisible":[["state","!=","active"]]}'/>
+
+          <field name="state" widget="statusbar" statusbar_visible="active,inactive"/>
+        </header>
+
+        <sheet>
+          <group>
+            <field name="tenant_id"/>
+            <field name="unit_id"/>
+          </group>
+
+          <group>
+            <field name="start_date"/>
+            <field name="end_date" modifiers='{"invisible":[["state","=","active"]]}'/>
+          </group>
+
+          <group>
+            <field name="rent_amount"/>
+            <field name="currency_id"/>
+            <field name="billing_day"/>
+          </group>
+
+          <group string="Vehicle">
+            <field name="vehicle_owner_name"/>
+            <field name="vehicle_number_plate"/>
+            <field name="vehicle_type"/>
+            <field name="vehicle_brand_model"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- ACTION -->
+  <record id="action_rent_occupancy" model="ir.actions.act_window">
+    <field name="name">Occupancies</field>
+    <field name="res_model">rent.occupancy</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+</odoo>

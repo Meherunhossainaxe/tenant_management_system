@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--Dashboard-->
+<record id="tms_dashboard_action_window" model="ir.actions.act_window">
+    <field name="name">Dashboard</field>
+    <field name="res_model">tms.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="target">current</field>
+    <field name="res_id" ref="tenant_management_system.tms_dashboard_singleton"/>
+</record>
+    <!-- Buildings / Properties -->
+    <record id="rent_property_action" model="ir.actions.act_window">
+        <field name="name">Buildings</field>
+        <field name="res_model">rent.property</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Units -->
+    <record id="rent_unit_action" model="ir.actions.act_window">
+        <field name="name">Units</field>
+        <field name="res_model">rent.unit</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Utility Bills -->
+    <record id="rent_utility_bill_action" model="ir.actions.act_window">
+        <field name="name">Utility Bills</field>
+        <field name="res_model">rent.utility.bill</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Applications -->
+    <record id="rent_application_action" model="ir.actions.act_window">
+        <field name="name">Applications</field>
+        <field name="res_model">rent.application</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Occupancies -->
+    <record id="rent_occupancy_action" model="ir.actions.act_window">
+        <field name="name">Occupancies</field>
+        <field name="res_model">rent.occupancy</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+    <record id="rent_payment_action" model="ir.actions.act_window">
+        <field name="name">Payment Method</field>
+        <field name="res_model">rent.payment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <record id="view_tms_dashboard_form" model="ir.ui.view">
+    <field name="name">tms.dashboard.form</field>
+    <field name="model">tms.dashboard</field>
+    <field name="arch" type="xml">
+      <form string="Dashboard" create="0" edit="0" delete="0">
+        <sheet>
+
+          <div class="container">
+
+            <!-- ROW 1 -->
+            <div class="row my-4">
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-body p-3 bg-primary rounded-3">
+                    <h5 class="text-white">Vacant Apartment</h5>
+                    <div class="text-white">Available right now</div>
+
+                    <h3 class="fw-bold text-white mt-2">
+                      <field name="vacant_count" nolabel="1"/>
+                    </h3>
+
+                    <button type="action" name="%(rent_unit_action)d" class="btn btn-light">View</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-body p-3 bg-warning rounded-3">
+                    <h5 class="text-white">Pending Payments</h5>
+                    <div class="text-white">Need to collect</div>
+
+                    <h3 class="fw-bold text-white mt-2">
+                      <field name="pending_payment_count" nolabel="1"/>
+                    </h3>
+
+                    <button type="action" name="%(rent_payment_action)d" class="btn btn-light">View</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ROW 2 -->
+            <div class="row my-4">
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-body p-3 bg-danger rounded-3">
+                    <h5 class="text-white">Pending Maintenance</h5>
+                    <div class="text-white">Open Request</div>
+
+                    <h3 class="fw-bold text-white mt-2">
+                      <field name="pending_maintenance_count" nolabel="1"/>
+                    </h3>
+
+                    <button type="action" name="%(rent_maintenance_action)d" class="btn btn-light">View</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-body p-3 bg-success rounded-3">
+                    <h5 class="text-white">Total Tenants</h5>
+                    <div class="text-white">Building</div>
+
+                    <h3 class="fw-bold text-white mt-2">
+                      <field name="total_tenants_count" nolabel="1"/>
+                    </h3>
+
+                    <button type="action" name="%(rent_occupancy_action)d" class="btn btn-light">View</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TENANTS TABLE -->
+            <div class="row my-4">
+              <div class="col-md-12">
+                <div class="card p-3">
+                  <div class="row g-0">
+                    <div class="col-md-3">
+                      <img src="/tenant_management_system/static/src/img/programmer.png"
+                           class="img-fluid rounded-start"
+                           alt="Tenant"/>
+                    </div>
+
+                    <div class="col-md-9">
+                      <div class="p-2 bg-info rounded text-white fw-bold mb-2" style="max-width: 240px;">
+                        Tenants Information
+                      </div>
+
+                      <field name="recent_renter_ids" nolabel="1">
+                        <tree create="0" delete="0" edit="0">
+                          <field name="tenant_name" string="Name"/>
+                          <field name="unit_name" string="Unit"/>
+                          <field name="phone" string="Phone"/>
+                        </tree>
+                      </field>
+
+                      <button type="action" name="%(rent_occupancy_action)d"
+                              class="btn btn-info btn-sm w-100 text-white mt-2">
+                        View All Tenants
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+</odoo>

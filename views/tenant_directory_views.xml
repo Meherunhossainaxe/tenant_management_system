@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- Tenant Directory Action: uses res.partner but with our custom form -->
+  <record id="action_tenant_directory" model="ir.actions.act_window">
+    <field name="name">Renters</field>
+    <field name="res_model">res.partner</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain">[('is_tenant','=',True)]</field>
+  </record>
+
+  <!-- Tree -->
+  <record id="view_tenant_directory_tree" model="ir.ui.view">
+    <field name="name">tenant.directory.tree</field>
+    <field name="model">res.partner</field>
+    <field name="arch" type="xml">
+      <tree string="Renters">
+        <field name="name"/>
+        <field name="phone"/>
+        <field name="email"/>
+        <field name="nid_passport"/>
+        <field name="current_building_id"/>
+        <field name="current_unit_id"/>
+      </tree>
+    </field>
+  </record>
+
+  <!-- Form -->
+  <record id="view_tenant_directory_form" model="ir.ui.view">
+    <field name="name">tenant.directory.form</field>
+    <field name="model">res.partner</field>
+    <field name="arch" type="xml">
+      <form string="Renter">
+        <sheet>
+
+          <group>
+            <group>
+              <field name="name"/>
+              <field name="phone"/>
+              <field name="email"/>
+              <field name="nid_passport"/>
+            </group>
+
+            <group string="Current Stay">
+              <field name="current_building_id" readonly="1"/>
+              <field name="current_unit_id" readonly="1"/>
+              <field name="current_rent_amount" readonly="1"/>
+              <field name="current_gas_meter_no" readonly="1"/>
+              <field name="current_electric_meter_no" readonly="1"/>
+              <field name="current_water_meter_no" readonly="1"/>
+            </group>
+          </group>
+
+          <notebook>
+            <page string="Occupancy History">
+              <field name="occupancy_ids" readonly="1">
+                <tree>
+                  <field name="unit_id"/>
+                  <field name="start_date"/>
+                  <field name="end_date"/>
+                  <field name="rent_amount"/>
+                  <field name="state"/>
+                </tree>
+              </field>
+            </page>
+          </notebook>
+
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+</odoo>

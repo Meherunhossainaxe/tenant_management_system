@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- Action next to gear: Generate Garages -->
+  <record id="server_action_generate_garages" model="ir.actions.server">
+    <field name="name">Generate Garages (G1..)</field>
+    <field name="model_id" ref="model_rent_property"/>
+    <field name="binding_model_id" ref="model_rent_property"/>
+    <field name="binding_view_types">form</field>
+    <field name="state">code</field>
+    <field name="code">
+      action = records.action_generate_garages()
+    </field>
+  </record>
+
+  <!-- Action next to gear: Print Units Report -->
+  <record id="server_action_print_units_report" model="ir.actions.server">
+    <field name="name">Print Units Report</field>
+    <field name="model_id" ref="model_rent_property"/>
+    <field name="binding_model_id" ref="model_rent_property"/>
+    <field name="binding_view_types">form</field>
+    <field name="state">code</field>
+    <field name="code">
+      action = records.action_print_units_report()
+    </field>
+  </record>
+
+</odoo>

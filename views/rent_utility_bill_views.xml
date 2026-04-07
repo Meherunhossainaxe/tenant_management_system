@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- TREE VIEW -->
+    <record id="rent_utility_bill_tree" model="ir.ui.view">
+        <field name="name">rent.utility.bill.tree</field>
+        <field name="model">rent.utility.bill</field>
+        <field name="arch" type="xml">
+            <tree string="Utility Bills">
+                <field name="name" string="Bill ID"/>
+                <field name="bill_type"/>
+                <field name="property_id" string="Building"/>
+                <field name="unit_id" string="Unit"/>
+                <field name="meter_no" string="Meter No"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="rent_utility_bill_form" model="ir.ui.view">
+        <field name="name">rent.utility.bill.form</field>
+        <field name="model">rent.utility.bill</field>
+        <field name="arch" type="xml">
+            <form string="Utility Bills">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="bill_type" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="property_id" readonly="1"/>
+                            <field name="unit_id" readonly="1"/>
+                            <field name="meter_no" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="rent_utility_bill_search" model="ir.ui.view">
+        <field name="name">rent.utility.bill.search</field>
+        <field name="model">rent.utility.bill</field>
+        <field name="arch" type="xml">
+            <search string="Utility Bills">
+                <field name="name"/>
+                <field name="bill_type"/>
+                <field name="property_id"/>
+                <field name="unit_id"/>
+                <field name="meter_no"/>
+
+                <filter string="Gas Bill" name="f_gas" domain="[('bill_type','=','gas')]"/>
+                <filter string="Electricity Bill" name="f_electric" domain="[('bill_type','=','electricity')]"/>
+                <filter string="Water Bill" name="f_water" domain="[('bill_type','=','water')]"/>
+                <filter string="Guard Bill" name="f_guard" domain="[('bill_type','=','guard')]"/>
+
+                <separator/>
+
+                <filter string="Bill Type" name="g_bill_type" context="{'group_by':'bill_type'}"/>
+                <filter string="Building" name="g_building" context="{'group_by':'property_id'}"/>
+                <filter string="Unit" name="g_unit" context="{'group_by':'unit_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="rent_utility_bill_action" model="ir.actions.act_window">
+        <field name="name">Utility Bills</field>
+        <field name="res_model">rent.utility.bill</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="rent_utility_bill_search"/>
+        <field name="context">{'search_default_g_bill_type': 1}</field>
+    </record>
+
+</odoo>

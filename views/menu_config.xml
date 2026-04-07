@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- Config (parent) -->
+  <menuitem
+    id="menu_config_root"
+    name="Config"
+    parent="tenant_management_system.menu_root"
+    sequence="90"
+  />
+
+  <!-- Building Info -->
+  <menuitem
+    id="menu_config_buildings"
+    name="Building Info"
+    parent="tenant_management_system.menu_config_root"
+    action="tenant_management_system.rent_property_action"
+    sequence="10"
+  />
+
+  <!-- Units -->
+  <menuitem
+    id="menu_config_units"
+    name="Units"
+    parent="tenant_management_system.menu_config_root"
+    action="tenant_management_system.action_rent_unit"
+    sequence="20"
+  />
+
+  <!-- Utility Bills -->
+  <menuitem
+    id="menu_config_utility_bills"
+    name="Utility Bills"
+    parent="tenant_management_system.menu_config_root"
+    action="tenant_management_system.action_rent_utility_bill"
+    sequence="30"
+  />
+
+  <!-- Applications -->
+  <menuitem
+    id="menu_config_applications"
+    name="Applications (Tenant Info)"
+    parent="tenant_management_system.menu_config_root"
+    action="tenant_management_system.action_rent_application"
+    sequence="40"
+  />
+
+</odoo>

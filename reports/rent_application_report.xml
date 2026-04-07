@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Rent Application Slip: Report Action -->
+    <record id="action_report_rent_application_slip" model="ir.actions.report">
+        <field name="name">Rent Application Slip</field>
+
+        <!-- model that report prints -->
+        <field name="model">rent.application</field>
+
+        <!-- QWeb template external id -->
+        <field name="report_name">tenant_management_system.report_rent_application_slip</field>
+
+        <!-- usually same as report_name -->
+        <field name="report_file">tenant_management_system.report_rent_application_slip</field>
+
+        <field name="report_type">qweb-pdf</field>
+
+        <!-- Optional: file name of the PDF -->
+        <field name="print_report_name">'Rent_Application_%s' % (object.name or '')</field>
+
+        <!-- Bind to model so it appears in Print menu -->
+        <field name="binding_model_id" ref="model_rent_application"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

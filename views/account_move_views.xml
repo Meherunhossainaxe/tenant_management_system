@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="account_move_tree_paid_icon_inherit" model="ir.ui.view">
+    <field name="name">account.move.tree.paid.icon.inherit</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_tree"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//tree//field[@name='name']" position="after">
+
+        <!-- Paid icon -->
+        <field name="rent_paid_icon"
+               string="Paid"
+               widget="boolean_button"
+               readonly="1"
+               optional="show"/>
+
+        <!-- Unit -->
+        <field name="unit_id" optional="show"/>
+
+      </xpath>
+
+    </field>
+  </record>
+</odoo>
